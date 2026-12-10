@@ -248,18 +248,21 @@ class _EditeurMediaScreenState extends ConsumerState<EditeurMediaScreen> {
                         style: Theme.of(context).textTheme.titleSmall,
                       ),
                       const SizedBox(height: 8),
-                      SegmentedButton<Rubrique>(
-                        segments: [
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
                           for (final r in Rubrique.values)
-                            ButtonSegment(
-                              value: r,
-                              icon: Icon(iconeRubrique(r)),
+                            ChoiceChip(
+                              key: Key('rubrique-${r.name}'),
+                              avatar: Icon(iconeRubrique(r)),
+                              showCheckmark: false,
                               label: Text(l10n.rubrique(r)),
+                              selected: _rubrique == r,
+                              onSelected: (_) =>
+                                  setState(() => _rubrique = r),
                             ),
                         ],
-                        selected: {_rubrique},
-                        onSelectionChanged: (s) =>
-                            setState(() => _rubrique = s.first),
                       ),
                       if (_rubrique.themes.isNotEmpty) ...[
                         const SizedBox(height: 12),

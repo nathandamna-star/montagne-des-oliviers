@@ -591,6 +591,7 @@ describe('dons mensuels et boutique', () => {
     });
     await assertSucceeds(setDoc(doc(secretariat(), 'medias/m1'), media({ rubrique: 'enseignement', theme: 'mariage' })));
     await assertSucceeds(setDoc(doc(secretariat(), 'medias/m2'), media({ rubrique: 'podcast', theme: null })));
+    await assertSucceeds(setDoc(doc(secretariat(), 'medias/m4'), media({ rubrique: 'temoignage', theme: null })));
     await assertFails(setDoc(doc(secretariat(), 'medias/m3'), media({ rubrique: 'film' })));
     await assertFails(setDoc(doc(secretariat(), 'medias/m3'), media({ theme: 'politique' })));
     await assertFails(setDoc(doc(tresorier(), 'livres/l3'), livre({ prix: 0 })));

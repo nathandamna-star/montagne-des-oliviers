@@ -2433,6 +2433,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get rubriquePodcasts => 'Podcasts';
 
   @override
+  String get rubriqueTemoignages => 'Getuigenissen';
+
+  @override
   String get rubriqueMedia => 'Rubriek';
 
   @override

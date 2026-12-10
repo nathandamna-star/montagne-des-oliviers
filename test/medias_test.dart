@@ -139,6 +139,23 @@ void main() {
     expect(find.text('La foi qui déplace'), findsNothing);
   });
 
+  testWidgets('accueil : le raccourci « Témoignages » ouvre la rubrique', (
+    tester,
+  ) async {
+    final b = Banc();
+    await semer(b);
+    await b.firestore
+        .doc('medias/t1')
+        .set(media('Guérie après la prière', rubrique: 'temoignage', theme: null));
+    await lancer(tester, banc: b, taille: grand);
+    await tester.tap(find.text('Témoignages').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Guérie après la prière'), findsOneWidget);
+    expect(find.text('La foi qui déplace'), findsNothing);
+    // Pas de thèmes dans les témoignages.
+    expect(find.widgetWithText(ChoiceChip, 'Repentance'), findsNothing);
+  });
+
   testWidgets('prédication : lecteur audio et envoi sur WhatsApp', (
     tester,
   ) async {
@@ -227,6 +244,10 @@ void main() {
         findsOneWidget,
       );
       await tester.tap(find.text('Choisir un fichier'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('rubrique-temoignage')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('rubrique-predication')));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Enregistrer'));
       await tester.pumpAndSettle();

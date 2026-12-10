@@ -143,21 +143,28 @@ class _MediasScreenState extends ConsumerState<MediasScreen> {
             ),
           ],
           const SizedBox(height: 8),
-          SegmentedButton<Rubrique>(
-            showSelectedIcon: false,
-            segments: [
-              for (final r in Rubrique.values)
-                ButtonSegment(
-                  value: r,
-                  icon: Icon(iconeRubrique(r)),
-                  label: Text(l10n.rubrique(r)),
-                ),
-            ],
-            selected: {_rubrique},
-            onSelectionChanged: (s) => setState(() {
-              _rubrique = s.first;
-              _theme = null;
-            }),
+          // Quatre rubriques : pastilles qui défilent (trop serrées côte à
+          // côte sur un téléphone).
+          SingleChildScrollView(
+            key: const Key('rubriques'),
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                for (final r in Rubrique.values) ...[
+                  ChoiceChip(
+                    avatar: Icon(iconeRubrique(r)),
+                    showCheckmark: false,
+                    label: Text(l10n.rubrique(r)),
+                    selected: _rubrique == r,
+                    onSelected: (_) => setState(() {
+                      _rubrique = r;
+                      _theme = null;
+                    }),
+                  ),
+                  const SizedBox(width: 8),
+                ],
+              ],
+            ),
           ),
           if (_rubrique.themes.isNotEmpty) ...[
             const SizedBox(height: 8),

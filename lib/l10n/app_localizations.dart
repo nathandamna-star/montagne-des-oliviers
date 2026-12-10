@@ -4436,6 +4436,12 @@ abstract class AppLocalizations {
   /// **'Podcasts'**
   String get rubriquePodcasts;
 
+  /// No description provided for @rubriqueTemoignages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Témoignages'**
+  String get rubriqueTemoignages;
+
   /// No description provided for @rubriqueMedia.
   ///
   /// In fr, this message translates to:

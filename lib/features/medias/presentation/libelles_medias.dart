@@ -8,6 +8,7 @@ extension LibellesMedias on AppLocalizations {
     Rubrique.predication => rubriquePredications,
     Rubrique.enseignement => rubriqueEnseignements,
     Rubrique.podcast => rubriquePodcasts,
+    Rubrique.temoignage => rubriqueTemoignages,
   };
 
   String themeMedia(ThemeMedia t) => switch (t) {
@@ -28,4 +29,5 @@ IconData iconeRubrique(Rubrique r) => switch (r) {
   Rubrique.predication => Icons.record_voice_over_outlined,
   Rubrique.enseignement => Icons.school_outlined,
   Rubrique.podcast => Icons.podcasts,
+  Rubrique.temoignage => Icons.volunteer_activism_outlined,
 };

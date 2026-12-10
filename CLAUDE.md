@@ -343,7 +343,9 @@ Avant toute décision importante non prévue ici, pose la question au lieu de ch
 - Réorganisation (demande du porteur) : Accueil en sections **Découvrir** (Notre église, Notre pasteur, Agenda),
   **Écouter et apprendre** (Prédications, Enseignements, Podcasts, Rencontre en direct), **Participer** (Communauté,
   Nous contacter, Dîmes et offrandes, Boutique), **Mon espace** (membres).
-- Médias : `rubrique` predication|enseignement|podcast et `theme` (repentance, delivrance, guerison, combatSpirituel,
+- Médias : `rubrique` predication|enseignement|podcast|**temoignage** (demande du porteur, 10/12/2026 : audios des
+  témoignages, sans thème ; raccourci « Témoignages » de l'Accueil après Podcasts ; rubriques en pastilles qui
+  défilent dans Médias et l'éditeur) et `theme` (repentance, delivrance, guerison, combatSpirituel,
   liensFamille, foi, priere ; enseignements : mariage, delivrance, bapteme ; autre). Onglet Médias : rubriques +
   thèmes ; `/medias?rubrique=…` depuis l'Accueil ; l'éditeur reçoit `?rubrique=`.
 - **Notre église** (`/accueil/eglise`) : présentation (`parametres/eglise.eglisePresentation`, texte par défaut sinon),

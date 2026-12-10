@@ -16,7 +16,8 @@ abstract final class Routes {
   static const gestionMedias = '/responsables/medias';
   static String media(String id) => '/medias/$id';
 
-  /// Onglet Médias ouvert sur une rubrique (predication, enseignement, podcast).
+  /// Onglet Médias ouvert sur une rubrique (predication, enseignement, podcast,
+  /// temoignage).
   static String mediasRubrique(String rubrique) => '/medias?rubrique=$rubrique';
   static String editerMedia(String id) => '/responsables/medias/$id';
   static const salles = '/accueil/salles';

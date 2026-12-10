@@ -2431,6 +2431,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rubriquePodcasts => 'Podcasts';
 
   @override
+  String get rubriqueTemoignages => 'Témoignages';
+
+  @override
   String get rubriqueMedia => 'Rubrique';
 
   @override

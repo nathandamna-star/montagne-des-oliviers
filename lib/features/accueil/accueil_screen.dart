@@ -70,6 +70,12 @@ class AccueilScreen extends ConsumerWidget {
             onglet: true,
           ),
           _Raccourci(
+            Icons.volunteer_activism_outlined,
+            l10n.rubriqueTemoignages,
+            Routes.mediasRubrique('temoignage'),
+            onglet: true,
+          ),
+          _Raccourci(
             Icons.forum_outlined,
             l10n.rencontreDirect,
             Routes.interaction,

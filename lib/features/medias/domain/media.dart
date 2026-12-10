@@ -6,16 +6,19 @@ import '../../actualites/domain/actualite.dart';
 enum TypeMedia { audio, video, direct }
 
 /// Rubrique d'un média : prédications (par thème), enseignements
-/// (mariage, délivrance, baptême…) ou podcasts.
+/// (mariage, délivrance, baptême…), podcasts ou témoignages (demande du
+/// porteur, 10/12/2026).
 enum Rubrique {
   predication,
   enseignement,
-  podcast;
+  podcast,
+  temoignage;
 
   static Rubrique depuis(Object? v) =>
       values.firstWhere((r) => r.name == v, orElse: () => predication);
 
-  /// Thèmes proposés dans la rubrique (aucun pour les podcasts).
+  /// Thèmes proposés dans la rubrique (aucun pour les podcasts et les
+  /// témoignages).
   List<ThemeMedia> get themes => switch (this) {
     predication => const [
       ThemeMedia.repentance,
@@ -33,7 +36,7 @@ enum Rubrique {
       ThemeMedia.bapteme,
       ThemeMedia.autre,
     ],
-    podcast => const [],
+    podcast || temoignage => const [],
   };
 }
 
