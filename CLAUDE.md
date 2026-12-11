@@ -358,6 +358,9 @@ Avant toute décision importante non prévue ici, pose la question au lieu de ch
   consentement, uid facultatif, traite) ; lus par les pasteurs seulement (Responsables → Messages reçus) ; fonction
   `nouveauContact` ; inclus dans l'export / la suppression du compte.
 - Facebook et YouTube de l'église par défaut (`facebookEglise`, `youtubeEglise`) tant que le champ n'existe pas.
+- Compte bancaire des dons par défaut (donné par le porteur le 11/12/2026) : `titulaireEglise` « CENTRE EVANGELIQUE
+  D'HOEGAARDEN VZW », `ibanEglise` BE52 0017 7477 1109 (`parametres_eglise.dart`), tant que `parametres/eglise` n'a pas
+  de champ `titulaire` / `iban` (le trésorier peut le changer dans Trésorerie › Compte bancaire de l'église).
 - Style repris du site Lovable de l'église (demande du porteur) : fond crème `#FBF9F4`, bleu `#23548F`, marine
   `#0B1A33`, olive `#9DC454` ; Accueil : en-tête (logo, « MONTAGNE DES OLIVIERS », devise espacée, « Bienvenue à notre
   culte d'enseignement », boutons Écouter les enseignements / Demander une prière), sections, **Notre programme**

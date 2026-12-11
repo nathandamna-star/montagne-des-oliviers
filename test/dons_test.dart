@@ -280,9 +280,12 @@ void main() {
       await tester.tap(find.text('Trésorerie'));
       await tester.pumpAndSettle();
 
-      // Compte bancaire : IBAN vérifié.
-      await tester.tap(find.text('Compléter'));
+      // Compte de l'église par défaut : pas d'alerte « à compléter ».
+      expect(find.text('Compléter'), findsNothing);
+      // Compte bancaire : prérempli, IBAN vérifié.
+      await tester.tap(find.byTooltip('Compte bancaire de l\'église'));
       await tester.pumpAndSettle();
+      expect(find.text('BE52 0017 7477 1109'), findsOneWidget);
       await tester.enterText(
         find.widgetWithText(TextFormField, 'Titulaire du compte'),
         'ASBL Montagne des Oliviers',

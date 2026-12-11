@@ -16,6 +16,11 @@ const telephoneEglise = '0466 31 74 20';
 const whatsappEglise = 'https://wa.me/32466317420';
 const pasteurEglise = 'Pasteur Claude Lumbala';
 
+/// Compte bancaire de l'église pour les dons (donné par le porteur le
+/// 11/12/2026), tant que le trésorier n'en a pas saisi un autre.
+const titulaireEglise = "CENTRE EVANGELIQUE D'HOEGAARDEN VZW";
+const ibanEglise = 'BE52001774771109';
+
 /// « 20:00 », « 9:30 ».
 bool heureValide(String h) =>
     RegExp(r'^([01]?\d|2[0-3]):[0-5]\d$').hasMatch(h.trim());
@@ -124,8 +129,8 @@ class ParametresEglise {
     // Comptes de l'église, tant que l'administrateur n'a rien changé.
     facebookUrl: m?['facebookUrl'] as String? ?? facebookEglise,
     youtubeUrl: m?['youtubeUrl'] as String? ?? youtubeEglise,
-    titulaire: m?['titulaire'] as String? ?? '',
-    iban: m?['iban'] as String? ?? '',
+    titulaire: m?['titulaire'] as String? ?? titulaireEglise,
+    iban: m?['iban'] as String? ?? ibanEglise,
     bic: m?['bic'] as String? ?? '',
     emailContact: m?['emailContact'] as String? ?? '',
     tiktokUrl: m?['tiktokUrl'] as String? ?? '',
